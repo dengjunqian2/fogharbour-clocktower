@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾港钟楼 · The Fogharbour Clocktower</title>
+<meta name="description" content="A bilingual point-and-click escape room: four chapters, fourteen rooms, fourteen puzzle kinds, three endings. Fully offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <!-- ======= title screen ======= -->
+  <section id="title-screen" class="title-screen" aria-label="Title">
+    <canvas id="title-canvas" width="1280" height="720"></canvas>
+    <div class="title-fog fog-a"></div>
+    <div class="title-fog fog-b"></div>
+    <div class="title-fog fog-c"></div>
+    <div class="title-panel">
+      <p class="title-kicker" id="title-kicker">雾港 · 凌晨四点四十七分</p>
+      <h1 class="title-name"><span id="title-zh">雾港钟楼</span></h1>
+      <p class="title-en" id="title-en">THE FOGHARBOUR CLOCKTOWER</p>
+      <p class="title-sub" id="title-sub">钟停了。门锁了。天亮之前，把时间找回来。</p>
+      <nav class="title-menu" aria-label="Main menu">
+        <button id="btn-new" class="menu-btn primary" type="button"></button>
+        <button id="btn-continue" class="menu-btn" type="button"></button>
+        <button id="btn-speed" class="menu-btn" type="button"></button>
+        <button id="btn-casual" class="menu-btn" type="button"></button>
+        <button id="btn-load" class="menu-btn" type="button"></button>
+        <button id="btn-gallery" class="menu-btn" type="button"></button>
+        <button id="btn-achievements-title" class="menu-btn" type="button"></button>
+        <button id="btn-settings-title" class="menu-btn" type="button"></button>
+        <button id="btn-lang-title" class="menu-btn lang" type="button"></button>
+      </nav>
+      <p class="title-foot" id="title-foot"></p>
+    </div>
+  </section>
+
+  <!-- ======= game screen ======= -->
+  <section id="game-screen" class="game-screen hidden" aria-label="Game">
+    <header class="hud-top">
+      <div class="hud-left">
+        <span id="hud-chapter" class="hud-chapter"></span>
+        <span id="hud-room" class="hud-room"></span>
+      </div>
+      <div class="hud-objective" id="hud-objective" title=""></div>
+      <div class="hud-right">
+        <span id="hud-collect" class="hud-collect"></span>
+        <span id="hud-score" class="hud-score"></span>
+        <span id="hud-timer" class="hud-timer">00:00</span>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="scene" width="1280" height="720"></canvas>
+        <div id="hotspots" class="hotspots"></div>
+        <div id="scene-vignette" class="scene-vignette"></div>
+        <div id="toast" class="toast hidden" role="status"></div>
+        <div id="tutorial" class="tutorial hidden"></div>
+      </div>
+      <aside class="side-rail" aria-label="Tools">
+        <button id="btn-notebook" class="rail-btn" type="button"><span class="rail-icon">✎</span><span class="rail-label"></span></button>
+        <button id="btn-map" class="rail-btn" type="button"><span class="rail-icon">⌖</span><span class="rail-label"></span></button>
+        <button id="btn-hint" class="rail-btn" type="button"><span class="rail-icon">?</span><span class="rail-label"></span></button>
+        <button id="btn-achievements" class="rail-btn" type="button"><span class="rail-icon">★</span><span class="rail-label"></span></button>
+        <button id="btn-save" class="rail-btn" type="button"><span class="rail-icon">▤</span><span class="rail-label"></span></button>
+        <button id="btn-settings" class="rail-btn" type="button"><span class="rail-icon">⚙</span><span class="rail-label"></span></button>
+        <button id="btn-lang" class="rail-btn" type="button"><span class="rail-icon">文</span><span class="rail-label"></span></button>
+        <button id="btn-menu" class="rail-btn" type="button"><span class="rail-icon">☰</span><span class="rail-label"></span></button>
+      </aside>
+    </div>
+
+    <footer class="hud-bottom">
+      <div class="inv-label" id="inv-label"></div>
+      <div id="inventory" class="inventory" role="listbox" aria-label="Inventory"></div>
+      <div class="inv-actions">
+        <button id="btn-examine" class="small-btn" type="button"></button>
+        <button id="btn-combine" class="small-btn" type="button"></button>
+      </div>
+    </footer>
+    <div id="message-bar" class="message-bar" aria-live="polite"></div>
+  </section>
+
+  <!-- ======= modal root ======= -->
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal" role="dialog" aria-modal="true" id="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ======= story card ======= -->
+  <div id="story-root" class="story-root hidden">
+    <canvas id="story-canvas" width="1280" height="720"></canvas>
+    <div class="story-panel">
+      <p class="story-kicker" id="story-kicker"></p>
+      <h2 id="story-title"></h2>
+      <p id="story-text"></p>
+      <div class="story-actions">
+        <button id="story-next" class="menu-btn primary" type="button"></button>
+        <button id="story-skip" class="menu-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
